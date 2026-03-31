@@ -5,12 +5,14 @@ import com.sammy.todolist.data.models.ToDo;
 import com.sammy.todolist.data.repositories.ToDoListRepo;
 import com.sammy.todolist.data.repositories.UserRepo;
 import com.sammy.todolist.dtos.requests.*;
+import com.sammy.todolist.dtos.responses.GetAllToDoListsResponse;
 import com.sammy.todolist.exceptions.ToDoNotFoundException;
 import com.sammy.todolist.exceptions.UnauthorizedException;
 import com.sammy.todolist.exceptions.UserNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import static com.sammy.todolist.utils.Mapper.map;
@@ -29,9 +31,14 @@ public class ToDoService {
         return toDo.getTitle() + " created successfully";
     }
 
-    public List<ToDo> getAllToDoLists(String userId) {
+    public List<GetAllToDoListsResponse> getAllToDoLists(String userId) {
         validateUserExists(userId);
-        return toDoListRepo.findAllByUserId(userId);
+        List<ToDo> toDos = toDoListRepo.findAllByUserId(userId);
+        List<GetAllToDoListsResponse> toDoResponses = new ArrayList<>();
+        for (ToDo toDo : toDos) {
+            toDoResponses.add(map(toDo));
+        }
+        return toDoResponses;
     }
 
     public ToDo getToDoById(GetToDoByIdRequest getToDoByIdRequest) {

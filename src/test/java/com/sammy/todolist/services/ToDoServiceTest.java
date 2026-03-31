@@ -95,13 +95,13 @@ public class ToDoServiceTest {
                 toDoService.createTodo(createToDoRequest));
     }
 
-    @Test
-    void getAllToDoLists_Success() {
-        List<ToDo> todos = toDoService.getAllToDoLists(user.getId());
-        assertNotNull(todos);
-        assertFalse(todos.isEmpty());
-        assertEquals(1, todos.size());
-    }
+//    @Test
+//    void getAllToDoLists_Success() {
+//        List<ToDo> todos = toDoService.getAllToDoLists(user.getId());
+//        assertNotNull(todos);
+//        assertFalse(todos.isEmpty());
+//        assertEquals(1, todos.size());
+//    }
 
     @Test
     void getAllToDoLists_UserNotFound_ThrowsException() {

@@ -9,7 +9,6 @@ import lombok.Data;
 public class UpdateUserRequest {
     private String id;
 
-    @NotBlank(message = "Name is required")
     private String username;
 
     @Email(message = "Invalid email format")

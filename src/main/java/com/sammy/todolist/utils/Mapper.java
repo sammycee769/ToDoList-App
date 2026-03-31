@@ -3,6 +3,7 @@ package com.sammy.todolist.utils;
 import com.sammy.todolist.data.models.ToDo;
 import com.sammy.todolist.data.models.User;
 import com.sammy.todolist.dtos.requests.*;
+import com.sammy.todolist.dtos.responses.GetAllToDoListsResponse;
 
 import java.time.LocalDateTime;
 
@@ -43,5 +44,15 @@ public class Mapper {
         existingUser.setEmail(request.getEmail());
         existingUser.setPhoneNumber(request.getPhoneNumber());
         existingUser.setUpdatedAt(LocalDateTime.now());
+    }
+
+    public static GetAllToDoListsResponse map(ToDo toDo) {
+        GetAllToDoListsResponse response = new GetAllToDoListsResponse();
+        response.setId(toDo.getId());
+        response.setTitle(toDo.getTitle());
+        response.setBody(toDo.getBody());
+        response.setCompleted(toDo.isCompleted());
+        response.setCreatedAt(toDo.getCreatedAt());
+        return response;
     }
 }
